@@ -23,7 +23,8 @@
     ],
     "menus": {
       "explorer/context": [{ "command": "pdfMagic.openLocal", "when": "resourceScheme == file && resourceExtname =~ /\\.pdf$/i" }],
-      "scm/resourceState/context": [{ "command": "pdfMagic.openGitBeside", "when": "scmProvider == git && resourceExtname =~ /\\.pdf$/i" }]
+      "scm/resourceState/context": [{ "command": "pdfMagic.openGitBeside", "when": "scmProvider == git" }],
+      "commandPalette": [{ "command": "pdfMagic.openGitBeside", "when": "false" }]
     }
   }
 }
