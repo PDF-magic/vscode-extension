@@ -1,0 +1,29 @@
+{
+  "name": "pdf-magic",
+  "displayName": "PDF-magic",
+  "publisher": "pdf-magic",
+  "version": "0.1.0",
+  "description": "Read-only PDF previews for VS Code and local Git revisions",
+  "license": "AGPL-3.0-or-later",
+  "repository": "https://github.com/PDF-magic/vscode-extension",
+  "engines": { "vscode": "^1.151.0" },
+  "main": "src/extension.js",
+  "extensionKind": ["ui"],
+  "categories": ["Other"],
+  "scripts": { "test": "node --test", "build": "node src/stage.js", "vscode:prepublish": "npm run build" },
+  "devDependencies": { "pdfjs-dist": "6.5.438" },
+  "contributes": {
+    "customEditors": [{
+      "viewType": "pdfMagic.viewer", "displayName": "PDF-magic Viewer",
+      "selector": [{ "filenamePattern": "*.pdf" }], "priority": "option"
+    }],
+    "commands": [
+      { "command": "pdfMagic.openLocal", "title": "PDF-magic: Open Local PDF" },
+      { "command": "pdfMagic.openGitBeside", "title": "PDF-magic: Open Git Change and Working PDF Beside It" }
+    ],
+    "menus": {
+      "explorer/context": [{ "command": "pdfMagic.openLocal", "when": "resourceScheme == file && resourceExtname =~ /\\.pdf$/i" }],
+      "scm/resourceState/context": [{ "command": "pdfMagic.openGitBeside", "when": "scmProvider == git && resourceExtname =~ /\\.pdf$/i" }]
+    }
+  }
+}

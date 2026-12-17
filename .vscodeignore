@@ -1,0 +1,5 @@
+node_modules/**
+tests/**
+src/stage.js
+web/**
+.git/**
